@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { LayoutDashboard, Gift, Ticket, Crown, ListTodo, Package, BarChart3, Settings, BookOpen, Bell } from 'lucide-vue-next'
 
 const props = defineProps({
   activeNav: {
@@ -10,50 +10,56 @@ const props = defineProps({
 
 const emit = defineEmits(['update:activeNav'])
 
-const navItems = ref([
+const navItems = [
   {
     id: 'dashboard',
     name: '数据概览',
-    icon: '📊',
-    active: false
+    icon: LayoutDashboard
   },
   {
     id: 'promotion',
     name: '促销规则',
-    icon: '🎁',
-    active: true
+    icon: Gift
   },
   {
     id: 'coupon',
     name: '优惠券',
-    icon: '🎫',
-    active: false
+    icon: Ticket
   },
   {
     id: 'member',
     name: '会员权益',
-    icon: '👑',
-    active: false
+    icon: Crown
   },
   {
     id: 'order',
     name: '订单管理',
-    icon: '📋',
-    active: false
+    icon: ListTodo
   },
   {
     id: 'product',
     name: '商品管理',
-    icon: '📦',
-    active: false
+    icon: Package
   },
   {
     id: 'report',
     name: '数据报表',
-    icon: '📈',
-    active: false
+    icon: BarChart3
   }
-])
+]
+
+const systemItems = [
+  {
+    id: 'templates',
+    name: '规则模板',
+    icon: Settings
+  },
+  {
+    id: 'docs',
+    name: '使用文档',
+    icon: BookOpen
+  }
+]
 
 function handleNavClick(item) {
   emit('update:activeNav', item.id)
@@ -61,76 +67,83 @@ function handleNavClick(item) {
 </script>
 
 <template>
-  <aside class="w-56 bg-neutral-800 flex flex-col flex-shrink-0">
-    <div class="h-16 flex items-center px-5 border-b border-neutral-700">
+  <aside class="w-56 bg-slate-800 flex flex-col flex-shrink-0">
+    <div class="h-16 flex items-center px-5 border-b border-slate-700">
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">
-          PR
+        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+          <Gift class="w-4 h-4 text-white" />
         </div>
         <div>
           <div class="text-white font-semibold text-sm">促销规则调试台</div>
-          <div class="text-neutral-400 text-xs">Promotion Debugger</div>
+          <div class="text-slate-400 text-xs">Promotion Debugger</div>
         </div>
       </div>
     </div>
 
     <nav class="flex-1 py-4 overflow-y-auto">
       <div class="px-4 mb-2">
-        <div class="text-neutral-500 text-xs font-medium uppercase tracking-wider mb-3">
+        <div class="text-slate-500 text-xs font-medium uppercase tracking-wider mb-3">
           功能模块
         </div>
       </div>
       
-      <div class="space-y-1 px-3">
+      <div class="space-y-0.5 px-3">
         <button
           v-for="item in navItems"
           :key="item.id"
           @click="handleNavClick(item)"
           :class="[
-            'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all duration-200',
+            'w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm transition-all duration-150 group',
             activeNav === item.id
-              ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30'
-              : 'text-neutral-400 hover:text-white hover:bg-neutral-700'
+              ? 'bg-blue-600 text-white shadow-sm'
+              : 'text-slate-400 hover:text-white hover:bg-slate-700/50'
           ]"
         >
-          <span class="text-lg">{{ item.icon }}</span>
+          <component 
+            :is="item.icon" 
+            :class="[
+              'w-4 h-4 flex-shrink-0',
+              activeNav === item.id ? 'text-white' : 'text-slate-400 group-hover:text-slate-300'
+            ]"
+          />
           <span class="font-medium">{{ item.name }}</span>
-          <span
+          <div
             v-if="activeNav === item.id"
-            class="ml-auto w-1.5 h-1.5 rounded-full bg-white"
-          ></span>
+            class="ml-auto w-1 h-1 rounded-full bg-white"
+          ></div>
         </button>
       </div>
 
       <div class="px-4 mt-8 mb-2">
-        <div class="text-neutral-500 text-xs font-medium uppercase tracking-wider mb-3">
+        <div class="text-slate-500 text-xs font-medium uppercase tracking-wider mb-3">
           系统设置
         </div>
       </div>
 
-      <div class="space-y-1 px-3">
-        <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-neutral-400 hover:text-white hover:bg-neutral-700 transition-all duration-200">
-          <span class="text-lg">⚙️</span>
-          <span class="font-medium">规则模板</span>
-        </button>
-        <button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-neutral-400 hover:text-white hover:bg-neutral-700 transition-all duration-200">
-          <span class="text-lg">📖</span>
-          <span class="font-medium">使用文档</span>
+      <div class="space-y-0.5 px-3">
+        <button
+          v-for="item in systemItems"
+          :key="item.id"
+          class="w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-sm text-slate-400 hover:text-white hover:bg-slate-700/50 transition-all duration-150 group"
+        >
+          <component :is="item.icon" class="w-4 h-4 flex-shrink-0 text-slate-400 group-hover:text-slate-300" />
+          <span class="font-medium">{{ item.name }}</span>
         </button>
       </div>
     </nav>
 
-    <div class="p-4 border-t border-neutral-700">
+    <div class="p-4 border-t border-slate-700">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white text-sm font-medium">
-          OP
+        <div class="w-9 h-9 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white text-sm font-medium">
+          运
         </div>
         <div class="flex-1 min-w-0">
           <div class="text-white text-sm font-medium truncate">运营人员</div>
-          <div class="text-neutral-400 text-xs truncate">运营组</div>
+          <div class="text-slate-400 text-xs truncate">运营组</div>
         </div>
-        <button class="text-neutral-400 hover:text-white transition-colors">
-          <span class="text-lg">🔔</span>
+        <button class="text-slate-400 hover:text-white transition-colors relative">
+          <Bell class="w-4 h-4" />
+          <span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-red-500 rounded-full"></span>
         </button>
       </div>
     </div>
